@@ -1,8 +1,10 @@
-​		这是一篇关于`PixiC`项目的部署文档，旨在帮助感兴趣的各位部署`PixiC`项目，获取`Pixiv`的插画和数据。
+这是一篇关于`PixiC`项目的部署文档，旨在帮助感兴趣的各位部署`PixiC`项目，获取`Pixiv`的插画和数据。
 
-​		如果你有一定的基础，那么可以跳过部分节点，文档尽可能从0到1，详细的讲述部署过程。
+如果你有一定的基础，那么可以跳过部分节点，文档尽可能从0到1，详细的讲述部署过程。
 
-​		**注意! 本文档为v2.0部署文档, v1.0目前只是作为备份**
+**注意! 本文档为v2.0部署文档, v1.0目前只是作为备份**
+
+
 
 ### 1、Python&MySQL
 
@@ -10,7 +12,7 @@
 
 #### 项目环境
 
-目前只有`win`系统的部署文档, 用户大多数是`win`用户,所以目前`PixiC`未兼容`win`以外的系统.
+目前只有`win`系统的部署文档，用户大多数是`win`用户，所以目前`PixiC`未兼容`win`以外的系统。
 
 + Python 3.7.6
 + MySQL 5.7.14
@@ -29,9 +31,11 @@
 
 
 
-**如果你不需要用到数据库,下面这步可以跳过.**
+**如果你不需要用到数据库,下面MySQL这步可以跳过.**
 
-如何判断你需不需要用到数据库呢? 如果是只需要下载插画到本地或你根本不知道数据库是什么, 那么下面这一部分可以略过.
++ 如何判断你需不需要用到数据库呢? 
+
++ 如果是只需要下载插画到本地或你根本不知道数据库是什么, 那么下面这一部分可以略过.
 
 
 
@@ -113,25 +117,25 @@ git clone https://github.com/Coder-Sakura/PixiC.git
 
 
 
-下载或解压到本地后, 切换到v2.0目录, 打开cmd(在地址栏输入cmd)
+下载或解压到本地后，切换到v2.0目录,，打开cmd（在地址栏输入cmd）
 
 ```bash
 pip install -r requirements.txt
 ```
 
-如果pip更新下载过慢或失败, 尝试使用国内豆瓣源
+如果pip更新下载过慢或失败，尝试使用国内豆瓣源
 
 ```bash
 pip install -r requirements.txt -i http://pypi.douban.com/simple --trusted-host pypi.douban.com
 ```
 
-安装依赖时, 出现 You should consider upgrading via the 'python -m pip install --upgrade pip' command. 字样时, 说明你的pip需要更新, 使用提示给出的更新命令.
+安装依赖时，出现 You should consider upgrading via the 'python -m pip install --upgrade pip' command. 字样时，说明你的pip需要更新，使用提示给出的更新命令。
 
 ```bash
 python -m pip install --upgrade pip
 ```
 
-安装依赖完毕后, 使用pip list检查是否安装成功.
+安装依赖完毕后，使用pip list检查是否安装成功。
 
 ```python
 pip list
@@ -143,9 +147,9 @@ pip list
 
 ---
 
-通过Selenium驱动ChromeDriver, 获取Chrome上Pixiv账户的Cookie, 从而达到绕过Pixiv Google v3验证的目的.
+通过Selenium驱动ChromeDriver，获取Chrome上Pixiv账户的Cookie，从而达到绕过Pixiv Google v3验证的目的。
 
-简而言之, 没有这一步的部署, 根本获取不了你的Pixiv账号的信息, 也就是没有登录(Pixiv对游客账号是有限制的), 那么PixiC就无从谈起了.
+简而言之，没有这一步的部署，根本获取不了你的Pixiv账号的信息，也就是没有登录（Pixiv对游客账号是有限制的），那么PixiC就无从谈起了。
 
 
 
@@ -169,23 +173,25 @@ Chrome官方下载: https://www.google.cn/intl/zh-CN/chrome/
 
 ChromeDriver仓库地址：http://chromedriver.storage.googleapis.com/index.html
 
-**根据Chrome版本号, 下载对应的ChromeDriver。**
+**根据Chrome版本号，下载对应的ChromeDriver。**
 
-上面是83.0.4103.61, 那么这里选择对应的进行下载。
+上面是83.0.4103.61，那么这里选择对应的进行下载。
 
 ![PixiC-7.png](https://i.loli.net/2020/06/12/4FVgPo2KMsCHLhY.png)
 
 ![PixiC-8.png](https://i.loli.net/2020/06/12/N6JELuXdaonsMey.png)
 
-测试环境在win, 这里选择chromedriver_win32.zip下载.
+测试环境在win，这里选择chromedriver_win32.zip下载。
 
-**注意! chromedriver版本要与Chrome浏览器版本对应, 如果PixiC中的Selenium驱动不了chromedriver, 请检查前面二者的版本号.**
+**注意! chromedriver版本要与Chrome浏览器版本对应，如果PixiC中的Selenium驱动不了chromedriver，请检查前面二者的版本号。**
 
-解压完毕, 将chromedriver.exe放在python.exe所在目录下(推荐)(每个人目录不一样,截图仅供参考)
+解压完毕，将chromedriver.exe放在python.exe所在目录下（推荐）
+
+（Python的安装目录不一样,截图仅供参考）
 
 ![PixiC-10.png](https://i.loli.net/2020/06/12/fJpADMvc1ZrEhP3.png)
 
-python.exe所在路径, 在第一点的Tips中有描述。
+python.exe所在路径，在第一点的Tips中有描述。
 
 或者可以通过以下方法找到
 
@@ -213,7 +219,7 @@ driver.close()
 
 复制到cmd窗口中执行或新建一个py脚本运行
 
-测试结果: Chrome打开并访问Pixiv网站,之后关闭Chrome
+测试结果: Chrome打开并访问Pixiv，之后关闭Chrome
 
 
 
@@ -233,12 +239,16 @@ driver.close()
 
 ---
 
-在PixiC配置之前，先要明确自己利用PixiC的目的。
+在PixiC配置之前，先要明确自己利用PixiC的目的是下列哪一种？
 
 1. 下载Pixiv账号关注/收藏作品原图
 2. 包含1，存储数据到数据库/使用API对接酷q机器人等拓展应用
 
-目的符合第一点，阅读简单配置即可; 否则请阅读简单配置及拓展。
+第一点的话，阅读简单配置即可。
+
+第二点的话，请阅读简单配置及拓展，以及MySQL环境需要安装。
+
+
 
 
 
@@ -273,9 +283,11 @@ driver.close()
 | `USER_ID`               | `Chrome`浏览器登录的`Pixiv`账号的`uid` | 默认为空           |
 | `COOKIE_UPDATE_ENABLED` | 控制是否更新本地`cookie`               | 首次运行设置为True |
 
-`pixiv`账号的`uid`可以访问 https://www.pixiv.net/bookmark.php，点击自己头像进入主页，查看地址栏，形如：https://www.pixiv.net/users/112233， 112233即为uid。
++ pixiv账号的uid可以访问 https://www.pixiv.net/bookmark.php 。点击自己头像进入主页，查看地址栏，形如：https://www.pixiv.net/users/112233  ，112233即为uid。
+  
 
-`COOKIE_UPDATE_ENABLED`项首次运行设置为True以更新cookie到本地，后续运行设置为False可快速启动。
+
++ `COOKIE_UPDATE_ENABLED`项首次运行设置为True以更新cookie到本地，后续运行设置为False可快速启动。
 
 
 
