@@ -1,12 +1,6 @@
-## API列表
-
-
-
 ### `/api/v2/get-info` 获取指定pid的数据
 
-**请求类型**
-
-POST
+**请求类型**: POST
 
 **参数**
 
@@ -34,39 +28,58 @@ POST
 {
     "result": [
         {
-            "bookmarkCount": 4159,	     # 收藏数
-            "commentCount": 16,			# 评论数
-            "error": false,			    # 接口是否出现错误
+            "bookmarkCount": 4159,
+            "commentCount": 16,
+            "error": false,	
             "id": 7029,
             "illustType": 0,
             "is_r18": 0,
-            "likeCount": 2762,			# 喜欢数
-            "message": "",				# 错误信息
+            "likeCount": 2762,
+            "message": "",
             "original": "https://i.pximg.net/img-original/img/2019/06/11/00/13/40/75165182_p0.jpg",
-                                       # 反代原图链接
-            "pageCount": 1,				# 页数
-            "pid": 75165182,			# pid
-            "purl": "https://www.pixiv.net/artworks/75165182",		# 插画页面
-            "reverse_url": "https://pixiv.cat/75165182.jpg",		# 反代链接
-            "tag": "初音ミク/初音未来、VOCALOID、女の子/女孩子、チャイナ服/中国服装、VOCALOID1000users入り/VOCALOID 1000收藏、",			# 标签组,各个标签以、分隔,原标签与翻译以/分隔
-            "title": "初音ミク",		# 插画标题
-            "uid": 3779517,				# 作者uid
-            "userName": "BTraphen",		# 作者昵称
-            "viewCount": 18485			# 浏览数
+            "pageCount": 1,
+            "pid": 75165182,
+            "purl": "https://www.pixiv.net/artworks/75165182",
+            "reverse_url": "https://pixiv.cat/75165182.jpg",
+            "tag": "初音ミク/初音未来、VOCALOID、女の子/女孩子、チャイナ服/中国服装、VOCALOID1000users入り/VOCALOID 1000收藏、",
+            "title": "初音ミク",
+            "uid": 3779517,
+            "userName": "BTraphen",
+            "viewCount": 18485
     	}
     ]
 }
 ```
 
+**json字段说明**
 
+| 字段          | 说明                                        |
+| ------------- | ------------------------------------------- |
+| bookmarkCount | 收藏数                                      |
+| commentCount  | 评论数                                      |
+| error         | 接口是否出现错误,尚未使用错误码             |
+| id            | -                                           |
+| illustType    | -                                           |
+| is_r18        | -                                           |
+| likeCount     | 喜欢数                                      |
+| message       | 错误信息, error为True时, 此处为错误信息     |
+| original      | 反代原图链接                                |
+| pageCount     | 页数                                        |
+| pid           | 作品pid                                     |
+| purl          | 作品页面                                    |
+| reverse_url   | 反代链接                                    |
+| tag           | 标签组,各个标签以、分隔,原标签与翻译以/分隔 |
+| title         | 插画标题                                    |
+| uid           | 作者uid                                     |
+| userName      | 作者昵称                                    |
+| viewCount     | 浏览数                                      |
+|               |                                             |
 
 
 
 ### `/api/v2/random` 随机返回插画
 
-**请求类型**
-
-POST
+**请求类型**: POST
 
 **参数**
 
