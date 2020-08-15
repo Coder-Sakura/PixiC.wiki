@@ -79,6 +79,12 @@ MySQL可以使用WampServer，phpStudy，phpEnv等集成环境轻松安装, 也�
 python -m pip install --upgrade pip
 ```
 
+下载过慢可以使用：
+
+```pyhton
+python -m pip install --upgrade pip -i http://pypi.douban.com/simple --trusted-host pypi.douban.com
+```
+
 使用pip --version查看pip版本
 
 ```python
