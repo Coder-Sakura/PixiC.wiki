@@ -1,4 +1,4 @@
-### PixiC
+## PixiC
 
 这是个用Python编写的Pixiv爬虫，支持获取Pixiv账号信息并下载Pixiv的单图多图动图
 
