@@ -12,10 +12,10 @@
 
 #### 项目环境
 
-目前只有`win`系统的部署文档，用户大多数是`win`用户，所以目前`PixiC`未兼容`win`以外的系统。
+目前只有`win`系统的部署文档（群友：`linux`系统也可运行）
 
 + Python 3.7.6
-+ MySQL 5.7.14
++ MySQL 5.7.14/8.0.12
 
 
 
@@ -43,17 +43,20 @@
 
 ---
 
-MySQL可以使用WampServer，phpStudy，phpEnv等集成环境轻松安装, 也可以只安装MySQL数据库. MySQL版本尽量用最新或者稳定的,项目测试尚未更新MySQL版本.（建议采用最新版本）
+MySQL可以使用WampServer，phpStudy，phpEnv等集成环境轻松安装, 也可以只安装MySQL数据库
 
 + MySQL官方下载: https://www.mysql.com/downloads/
++ phpStudy官网下载：https://www.xp.cn/（简单易上手，推荐）
 + WampServer官网下载: https://www.wampserver.com/
 + 度盘: [WampServer3.0.6](https://pan.baidu.com/s/1hRKTna7KaOBLwzRVxhvdDg)  提取码: 3ug2
 
-安装完数据库, 可以使用mysql-cmd来管理, 也可以使用数据库可视化/管理工具进行管理. （建议采用最新版本）
+安装完数据库, 可以使用mysql-cmd来管理, 也可以使用数据库可视化/管理工具进行管理
 
-+ 个人使用的是MySQL-front
-+ MySQL-front官方下载: https://mysql-front.en.softonic.com
-+ 蓝奏云: [MySQL-Front_Setup_6.1.1.26.exe](https://python.lanzous.com/iczskej)
+个人使用的是MySQL-Front、Navicat
+
++ MySQL-Front官方下载: https://mysql-front.en.softonic.com
+  蓝奏云: [MySQL-Front_Setup_6.1.1.26.exe](https://python.lanzous.com/iczskej)
++ Navicat下载：https://navicatformysql.en.softonic.com/
 
 
 
@@ -95,7 +98,7 @@ pip --version
 
 ---
 
-MySQL及MySQL管理工具安装完成如下:
+MySQL及MySQL管理工具安装完成如下（以MySQL 5.7.14作演示）
 
 ![PixiC-3.png](https://i.loli.net/2020/06/12/K4hc6mkF7oTDxMv.png)
 
@@ -123,7 +126,7 @@ git clone https://github.com/Coder-Sakura/PixiC.git
 
 
 
-下载或解压到本地后，切换到v2.0目录,，打开cmd（在地址栏输入cmd）
+下载或解压到本地后，切换到v2.0目录，打开cmd（在地址栏输入cmd）
 
 ```bash
 pip install -r requirements.txt
@@ -141,12 +144,6 @@ pip install -r requirements.txt -i http://pypi.douban.com/simple --trusted-host 
 python -m pip install --upgrade pip
 ```
 
-安装依赖完毕后，使用pip list检查是否安装成功。
-
-```python
-pip list
-```
-
 
 
 ### 3、Chrome&Webdriver
@@ -155,7 +152,19 @@ pip list
 
 通过Selenium驱动ChromeDriver，获取Chrome上Pixiv账户的Cookie，从而达到绕过Pixiv Google v3验证的目的。
 
-简而言之，没有这一步的部署，根本获取不了你的Pixiv账号的信息，也就是没有登录（Pixiv对游客账号是有限制的），那么PixiC就无从谈起了。
+简而言之，没有这一步，根本获取不到Pixiv账号的数据，也就是没有登录（Pixiv对游客账号是有限制的），那么PixiC就无从谈起了。
+
+> Selenium获取Chrome上的cookie只是为了登录作用
+>
+> 以下为不同配置对选取用于获取数据的账号的影响：
+>
+> 1. 有自定义`ORIGI_COOKIE_LIST`——使用对应`cookie`的`pixiv`账号
+>    (优先`ORIGI_COOKIE_LIST`) (多个`cookie`则随机1个)
+> 2. 有自定义`USER_ID`
+>    未自定义`ORIGI_COOKIE_LIST`——使用`config`配置文件中对应`USER_ID`的`pixiv`账号
+> 3. `COOKIE_UPDATE_ENABLED=True` & Chrome上有登录`pixiv`账号
+>    未自定义`USER_ID`
+>    未自定义`ORIGI_COOKIE_LIST`——则使用Chrome上的`pixiv`账号
 
 
 
@@ -163,11 +172,21 @@ pip list
 
 ---
 
+1、下载Chrome，并在[Pixiv](https://www.pixiv.net/)上登录账号
+
 Chrome官方下载: https://www.google.cn/intl/zh-CN/chrome/
 
 蓝奏云: [ChromeSetup.exe](https://python.lanzous.com/iRniodle0dg)
 
-**使用Chrome://version, 查看Chrome浏览器版本及个人资料路径（重点）**
+
+
+2、**使用Chrome://version, 查看Chrome浏览器版本及个人资料路径（重点）**
+
+```
+Chrome://version
+```
+
+
 
 ![PixiC-6.png](https://i.loli.net/2020/06/12/Ne5fyhrPIxJFWLV.png)
 
@@ -187,17 +206,17 @@ ChromeDriver仓库地址：http://chromedriver.storage.googleapis.com/index.html
 
 ![PixiC-8.png](https://i.loli.net/2020/06/12/N6JELuXdaonsMey.png)
 
-测试环境在win，这里选择chromedriver_win32.zip下载。
+测试环境：win，这里选择chromedriver_win32.zip下载。
 
-**注意! chromedriver版本要与Chrome浏览器版本对应，如果PixiC中的Selenium驱动不了chromedriver，请检查前面二者的版本号。**
+>  **注意! chromedriver版本要与Chrome浏览器版本对应，如果PixiC中的Selenium驱动不了chromedriver，请检查前面二者的版本号。**
 
-解压完毕，将chromedriver.exe放在python.exe所在目录下（推荐）
+1. 解压完毕，将chromedriver.exe放在python.exe所在目录下（推荐）
 
-（Python的安装目录不一样,截图仅供参考）
+Python的安装目录参考
 
 ![PixiC-10.png](https://i.loli.net/2020/06/12/fJpADMvc1ZrEhP3.png)
 
-python.exe所在路径，在第一点的Tips中有描述。
+默认安装的python，其路径在第一点的Tips中有红框标注。
 
 或者可以通过以下方法找到
 
@@ -208,7 +227,7 @@ sys.path
 
 ![PixiC-9.png](https://i.loli.net/2020/06/12/ZLraGynJ42DKjtv.png)
 
-sys.path中也有给出上面截图的路径。
+> sys.path中也有给出上面截图的路径。
 
 
 
@@ -233,11 +252,11 @@ driver.close()
 
 ---
 
-打开PixiC项目v2.0/config.py文件
+在PixiC项目中，打开./v2.0/config.py文件
 
-使用sublime text(推荐)/notepad++/pycharm/vscode等等代码编辑器打开。
+使用Sublime Text 3(推荐)/notepad++/pycharm/vs code等等编辑器或IDE打开。
 
-蓝奏云: [Sublime Text3 v3.2.1中文免安装版](https://python.lanzous.com/iFl1Ddv2rfi)
+Sublime Text 3蓝奏云: [Sublime Text3 v3.2.1中文免安装版](https://python.lanzous.com/iFl1Ddv2rfi)
 
 
 
@@ -247,14 +266,8 @@ driver.close()
 
 在PixiC配置之前，先要明确自己利用PixiC的目的是下列哪一种？
 
-1. 下载Pixiv账号关注/收藏作品原图
-2. 包含1，存储数据到数据库/使用API对接酷q机器人等拓展应用
-
-第一点的话，阅读简单配置即可。
-
-第二点的话，请阅读简单配置及拓展，以及MySQL环境需要安装。
-
-
+1. 下载Pixiv账号关注/收藏作品原图——>简单配置
+2. 包含1，且需要抓取数据存储到数据库、使用API等拓展应用——>简单配置、拓展配置(需要数据库)
 
 
 
