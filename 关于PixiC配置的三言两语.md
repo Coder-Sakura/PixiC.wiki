@@ -1,10 +1,4 @@
-# 这是一篇关于PixiC登录信息配置的文章
-
-
-
-## 关于cookie的获取
-
-**关于Selenium获取cookie or 用户自定义cookie**
+PixiC登录配置就是Selenium获取cookie or 用户自定义cookie；
 
 **以下两种配置方式都需要注意的是**：
 
@@ -13,10 +7,11 @@
 
 ---
 
-### `COOKIE_UPDATE_ENABLED`：控制是否启动`Selenium`更新本地`cookie `
+### COOKIE_UPDATE_ENABLED
 
 **配置及作用**：
 
++ 控制是否启动`Selenium`更新本地`cookie `
 + **第一次运行`PixiC`或需要更新`cookie`**时将其设置为`True`，`PixiC`会将`Chrome`上登录`pixiv`账号的`cookie`持久化到本地；
 + 当设置为`False`时会读取本地持久化的`cookie`文件
 
@@ -30,11 +25,11 @@
 
 </br></br>
 
-### `ORIGI_COOKIE_LIST`：用户自定义cookie池
+### ORIGI_COOKIE_LIST
 
 **配置及作用**：
 
-+ 优先级比`COOKIE_UPDATE_ENABLED`高
++ 用于用户自定义cookie，优先级比`COOKIE_UPDATE_ENABLED`高
   
 + 列表格式，形如：[‘cookie1’, '']，可以配置单个或者多个 (建议单个)
   配置多个`cookie`时，若不指定`user_id`，则会从配置的`cookie`中随机选取一个进行获取`user_id`
@@ -45,11 +40,11 @@
   在`DevTools`左侧列表中找到`name`为`pixiv.net`的包，点击之后在右侧详细页面中找到`Request Headers`，右击`cookie`项选择`copy value`；
   将复制的`cookie`粘贴到`ORIGI_COOKIE_LIST`；
 
-  ```python
-  ORIGI_COOKIE_LIST = [
-      '_octo=GH1.1.2122347011.1615467808;xxxx以下省略',
-  ]
-  ```
+```python
+ORIGI_COOKIE_LIST = [
+    '_octo=GH1.1.2122347011.1615467808;xxxx以下省略',
+]
+```
 
 </br>
 
@@ -68,13 +63,12 @@
 + 用户user_id为123456
 + 关注用户作品路径为`D:\follwing`
 + 收藏作品路径为`D:\bookmark`
-+ 
 
 
 
-以下仅部分关键配置
+以下仅为部分关键配置
 
-1. 仅下载自己的pixiv收藏作品 / pixiv关注画师作品 / 收藏+关注（不需要数据存储到数据库）
+1. 下载自己的pixiv收藏作品和关注画师作品（不需要数据存储到数据库）
 
 ```python
 # 仅下载自己的pixiv收藏作品
