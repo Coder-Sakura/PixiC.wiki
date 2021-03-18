@@ -122,12 +122,12 @@ init_connect='SET NAMES utf8mb4'
 
 ```python
 # === 针对浏览量大的热门作品 ===
-# 从R中寻找SSR,不取边界值
+# 从R(0.14)中寻找SSR,不取边界值
 if 20000 < bookmarkCount and score < illust_interval['R']:
     # SSR
     illust_level = illust_level_list[2]
 
-# 从SR中寻找UR,不取边界值
+# 从SR(0.26)中寻	找UR,不取边界值
 if 25000 < bookmarkCount and \
 illust_interval['R'] < score < illust_interval['SR']:
     # UR

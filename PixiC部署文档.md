@@ -158,7 +158,8 @@ python -m pip install --upgrade pip
 >
 > 以下为不同配置对选取用于获取数据的账号的影响：
 >
-> 1. 有自定义`ORIGI_COOKIE_LIST`——使用对应`cookie`的`pixiv`账号
+> 1. 有自定义`ORIGI_COOKIE_LIST`
+>    未自定义`USER_ID`——使用对应`cookie`的`pixiv`账号
 >    (优先`ORIGI_COOKIE_LIST`) (多个`cookie`则随机1个)
 > 2. 有自定义`USER_ID`
 >    未自定义`ORIGI_COOKIE_LIST`——使用`config`配置文件中对应`USER_ID`的`pixiv`账号
@@ -285,11 +286,13 @@ Sublime Text 3蓝奏云: [Sublime Text3 v3.2.1中文免安装版](https://python
 | `BOOKMARK_PATH` | `Pixiv`账号收藏作品下载目录       | 必填，`BOOKMARK_PATH `= r'H:\bookmark'     |
 | `PRO_DIR`       | `Chrome`浏览器用户数据目录        | 必填，参照`第三节Chrome&Webdriver`进行填写 |
 
-如果关注和收藏过多，`ROOT_PATH`和`BOOKMARK_PATH`建议选择容量剩余较大的硬盘的目录。
-这里给出下载容量参考：
+如果关注和收藏过多，`ROOT_PATH`和`BOOKMARK_PATH`建议选择大容量目录。
+这里给出参考：
 
-+ 355关注用户，3000收藏数限制，120G；5000收藏作品，全下载14G
-+ 2400关注用户，2000收藏数限制，747G
++ 个人收藏5000，无收藏数最低限制，下载共14G
++ 355关注用户，3000收藏数最低限制，下载共120G
++ 2400关注用户，2000收藏数最低限制，下载共747G
++ 3200关注用户，无收藏数最低限制，下载共1T左右
 
 关于`PRO_DIR`字段，配置文件中注释有提供参考
 
@@ -364,7 +367,7 @@ Sublime Text 3蓝奏云: [Sublime Text3 v3.2.1中文免安装版](https://python
 - `DB_ENABLE`和`PIXIV_API_ENABLED`都为False，无法使用数据库及API
 - `DB_ENABLE`为False，`PIXIV_API_ENABLED`为True，结果与上一点相同
 
-`DB_DATABASE`和`DB_CHARSET`和`v2.0/doc/create.sql`一致，建议不修改
+`DB_DATABASE`、`DB_CHARSET`和`v2.0/doc/create.sql`一致，建议不修改
 
 
 
@@ -388,7 +391,7 @@ Sublime Text 3蓝奏云: [Sublime Text3 v3.2.1中文免安装版](https://python
 python scheduler.py
 ```
 
-接下来享受自己关注画师的作品和收藏的作品下载到本地，或者数据存储进数据库里吧！
+接下来享受`pixiv`插画下载吧！不仅自己关注画师的作品和收藏的作品都能下载到本地，插画数据还能存储到数据库。
 
 
 
