@@ -118,7 +118,7 @@ init_connect='SET NAMES utf8mb4'
 
 **针对浏览量大的作品**
 
-通过一个人可以浏览多次作品，而只能收藏一次作品；所以浏览量大的作品一般收藏数都是浏览数的10%
+通常一个人可以浏览多次作品，而只能收藏一次作品；所以浏览量大的作品一般收藏数都是浏览数的10%
 
 ```python
 # === 针对浏览量大的热门作品 ===
@@ -127,7 +127,7 @@ if 20000 < bookmarkCount and score < illust_interval['R']:
     # SSR
     illust_level = illust_level_list[2]
 
-# 从SR(0.26)中寻	找UR,不取边界值
+# 从SR(0.26)中寻找UR,不取边界值
 if 25000 < bookmarkCount and \
 illust_interval['R'] < score < illust_interval['SR']:
     # UR
